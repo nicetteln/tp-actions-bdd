@@ -53,3 +53,21 @@ jobs:
       - name: Lancer les tests
         working-directory: java-app
         run: mvn -B package
+
+  php:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Préparer PostgreSQL
+        run: bash db/setup.sh
+      - name: Installer PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo, pdo_pgsql
+      - name: Installer les dépendances
+        working-directory: php-app
+        run: composer install --no-interaction
+      - name: Lancer les tests
+        working-directory: php-app
+        run: vendor/bin/phpunit tests
