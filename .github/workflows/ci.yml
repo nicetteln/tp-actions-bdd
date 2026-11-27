@@ -7,14 +7,17 @@ on:
 jobs:
   python:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
     steps:
       - uses: actions/checkout@v4
       - name: Préparer PostgreSQL
         run: bash db/setup.sh
-      - name: Installer Python 3.12
+      - name: Installer Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
       - name: Installer les dépendances
         working-directory: python-app
         run: pip install -r requirements.txt
